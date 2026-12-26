@@ -38,7 +38,7 @@ CIF_SI = os.path.join(ROOT, "data", "Si_COD_9011998.cif")
 
 
 def load_srm(srm_id: str) -> dict:
-    with open(os.path.join(NIST_DIR, f"SRM_{srm_id}.json")) as fh:
+    with open(os.path.join(NIST_DIR, f"SRM_{srm_id}.json"), encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -67,7 +67,7 @@ def peak_rows(reflections, a, wavelength, label_a, label_lam):
 
 
 def write_csv(path, rows, fieldnames):
-    with open(path, "w", newline="") as fh:
+    with open(path, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(rows)
@@ -309,17 +309,17 @@ def main():
     md.append("")
 
     md_path = os.path.join(res_dir, "nist_srm640_benchmark.md")
-    with open(md_path, "w") as fh:
+    with open(md_path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(md) + "\n")
 
     print(f"Wrote {md_path}")
     print(f"Wrote {fig_path}")
-    print(f"COD a={a_cod:.6f} Å; 640e a={a_e:.6f} Å; 640f a={a_f:.6f} Å")
-    print(f"Δa COD−640e = {a_cod - a_e:+.6f} Å ({ppm(a_cod - a_e, a_e):+.2f} ppm)")
-    print(f"Δa COD−640f = {a_cod - a_f:+.6f} Å ({ppm(a_cod - a_f, a_f):+.2f} ppm)")
-    print(f"max|Δ2θ| 640e recomputed = {max_d_e:.6f}°")
-    print(f"max|Δ2θ| 640f recomputed = {max_d_f:.6f}°")
-    print(f"max|Δ2θ| COD+projectλ vs 640e = {max_d_cod:.6f}°")
+    print(f"COD a={a_cod:.6f} angstrom; 640e a={a_e:.6f} angstrom; 640f a={a_f:.6f} angstrom")
+    print(f"delta a COD-640e = {a_cod - a_e:+.6f} angstrom ({ppm(a_cod - a_e, a_e):+.2f} ppm)")
+    print(f"delta a COD-640f = {a_cod - a_f:+.6f} angstrom ({ppm(a_cod - a_f, a_f):+.2f} ppm)")
+    print(f"max|delta(2theta)| 640e recomputed = {max_d_e:.6f} deg")
+    print(f"max|delta(2theta)| 640f recomputed = {max_d_f:.6f} deg")
+    print(f"max|delta(2theta)| COD+project wavelength vs 640e = {max_d_cod:.6f} deg")
 
 
 if __name__ == "__main__":

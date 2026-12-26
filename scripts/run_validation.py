@@ -35,7 +35,7 @@ def run(material, cif_rel, label, outdir_fig, outdir_res):
     rows_pf, _, _ = compare(xt, cif, CU_KA1, TT_RANGE, form_factor=pymatgen_form_factor)
     for r, r2 in zip(rows, rows_pf):
         r["dI_same_f"] = r2["dI"]
-    with open(os.path.join(outdir_res, f"validation_{material}.csv"), "w", newline="") as fh:
+    with open(os.path.join(outdir_res, f"validation_{material}.csv"), "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
@@ -84,9 +84,9 @@ def main():
             md.append(f"| {r['hkl']} | {r['mult']} | {r['d_own']:.4f} | {r['tt_own']:.4f} | {r['tt_pmg']:.4f} | "
                       f"{r['dtt']:.1e} | {r['I_own']:.2f} | {r['I_pmg']:.2f} | {r['dI']:+.2f} | {r['dI_same_f']:+.1e} |")
         md += ["", f"Figure: `figures/{os.path.basename(path)}`", ""]
-        print(f"{m}: {len(rows)} peaks, max|Δ2θ|={max(abs(r['dtt']) for r in rows):.2e}°, "
-              f"max|ΔI|={max(abs(r['dI']) for r in rows):.3f}, max|ΔI same f|={max(abs(r['dI_same_f']) for r in rows):.1e}")
-    open(os.path.join(res_dir, "validation_summary.md"), "w").write("\n".join(md) + "\n")
+        print(f"{m}: {len(rows)} peaks, max|delta(2theta)|={max(abs(r['dtt']) for r in rows):.2e} deg, "
+              f"max|delta I|={max(abs(r['dI']) for r in rows):.3f}, max|delta I same f|={max(abs(r['dI_same_f']) for r in rows):.1e}")
+    open(os.path.join(res_dir, "validation_summary.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
 
 
 if __name__ == "__main__":

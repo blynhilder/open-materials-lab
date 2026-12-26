@@ -59,7 +59,7 @@ EXPECTED = {
 
 
 def load_srm(srm_id: str) -> dict:
-    with open(os.path.join(NIST_DIR, f"SRM_{srm_id}.json")) as fh:
+    with open(os.path.join(NIST_DIR, f"SRM_{srm_id}.json"), encoding="utf-8") as fh:
         return json.load(fh)
 
 
